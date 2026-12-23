@@ -1,0 +1,358 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Excel Software Solutions</title>
+<meta name="claude:search" content="Company website for Excel Software Solutions, a consultancy that builds integrations between Workday and UKG, and between Salesforce and Oracle, using Boomi. Shows interactive sample data flows, services, how the team works, and a brief builder for starting a project. Light and dark themes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Layout: left-aligned editorial column; hero text, then a live data-flow panel (source > Boomi > target) that is the one memorable element; ruled three-column services; sequence list; brief builder. */
+:root {
+  --bg: #f1f4f6;
+  --surface: #ffffff;
+  --ink: #0e1a2b;
+  --muted: #4f5d6c;
+  --line: #cdd7de;
+  --accent: #0b6b5e;
+  --accent-ink: #ffffff;
+  --signal: #d9822b;
+  --code-bg: #e8eef2;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c141d; --surface: #131e2a; --ink: #e8eef3; --muted: #9aa9b7; --line: #263444;
+    --accent: #3cc2ab; --accent-ink: #06241f; --signal: #f0a35a; --code-bg: #0f1923;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c141d; --surface: #131e2a; --ink: #e8eef3; --muted: #9aa9b7; --line: #263444;
+  --accent: #3cc2ab; --accent-ink: #06241f; --signal: #f0a35a; --code-bg: #0f1923;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+
+/* Header */
+.site { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: center; padding-block: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; font: 700 1.15rem var(--font-display); color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand svg { flex: none; }
+.site nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 0.95rem; }
+.site nav a { color: var(--ink); text-decoration: none; }
+.site nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Hero */
+.hero { padding-block: 48px 40px; }
+.hero h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); font-weight: 700; max-width: 17ch; }
+.hero .lede { margin-top: 24px; max-width: 58ch; font-size: 1.15rem; color: var(--muted); }
+.cta-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; font: 600 1rem var(--font-body); padding: 12px 22px; border-radius: 6px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink); text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn.alt { background: transparent; color: var(--accent); }
+
+/* Flow panel */
+.flowbox { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin-bottom: 72px; }
+.flowhead { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+.flowhead h2 { font-size: 1.25rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+[role="tab"] { font: 500 0.92rem var(--font-body); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+[role="tab"][aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1fr); gap: 0; align-items: start; }
+.stage { min-width: 0; }
+.node { height: 68px; border: 1.5px solid var(--ink); border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; background: var(--bg); }
+.node b { font: 700 1.05rem var(--font-display); }
+.node span { font-size: 0.82rem; color: var(--muted); }
+.stage.mid .node { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.stage.mid .node span { color: var(--accent-ink); opacity: 0.85; }
+.link { position: relative; height: 68px; }
+.link::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--line); }
+.link i { position: absolute; top: 50%; left: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--signal); animation: travel 2.4s ease-in-out infinite; }
+.link.second i { animation-delay: 1.2s; }
+@keyframes travel { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+pre { margin: 12px 0 0; padding: 14px; background: var(--code-bg); border-radius: 8px; font: 400 0.8rem/1.55 var(--font-mono); overflow-x: auto; min-height: 9.5em; color: var(--ink); }
+.caption { margin-top: 10px; font-size: 0.88rem; color: var(--muted); }
+.note { margin-top: 20px; font-size: 0.85rem; color: var(--muted); max-width: 70ch; }
+
+/* Sections */
+section { padding-block: 64px; border-top: 1px solid var(--line); }
+section > .wrap > h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); max-width: 22ch; }
+.intro { margin-top: 16px; max-width: 60ch; color: var(--muted); }
+.cols { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 48px; }
+.col { min-width: 0; border-top: 3px solid var(--ink); padding-top: 18px; }
+.col h3 { font-size: 1.5rem; }
+.col .what { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+.col ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.col li { padding-left: 18px; position: relative; font-size: 0.97rem; }
+.col li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 8px; height: 2px; background: var(--accent); }
+
+.steps { margin: 40px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px; counter-reset: s; }
+.steps li { counter-increment: s; border-left: 2px solid var(--accent); padding-left: 18px; min-width: 0; }
+.steps li::before { content: "Step " counter(s); display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+.steps h3 { font-size: 1.25rem; }
+.steps p { margin-top: 8px; font-size: 0.95rem; color: var(--muted); }
+
+/* Contact */
+.contact { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+form, .out { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; min-width: 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+legend, label.l { font-weight: 600; font-size: 0.95rem; padding: 0; margin-bottom: 8px; display: block; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.checks label { display: flex; align-items: center; gap: 8px; font-size: 0.97rem; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+input[type="text"], textarea { width: 100%; font: 400 1rem var(--font-body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+textarea { min-height: 120px; resize: vertical; }
+.out h3 { font-size: 1.2rem; }
+.out pre { min-height: 12em; white-space: pre-wrap; font-family: var(--font-mono); }
+.out .row { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.email { font: 500 1rem var(--font-body); user-select: all; }
+.status { font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px 36px; font-size: 0.88rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
+
+@media (max-width: 820px) {
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .link { height: 44px; width: 2px; margin-left: 24px; }
+  .link::before { left: 0; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px dashed var(--line); }
+  .link i { left: 0; top: 0; margin: 0 0 0 -4px; animation-name: travel-v; }
+  @keyframes travel-v { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+  .flowbox { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .link i { animation: none; left: 50%; opacity: 1; } }
+</style>
+
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="#top" id="top">
+      <svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true">
+        <path d="M5 11h24" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>
+        <circle cx="5" cy="11" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="17" cy="11" r="4.5" fill="var(--accent)"/>
+        <circle cx="29" cy="11" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      Excel Software Solutions
+    </a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#how">How we work</a>
+      <a href="#contact">Start a project</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Workday talks to UKG. Salesforce talks to Oracle.</h1>
+    <p class="lede">Excel Software Solutions builds the Boomi integrations that keep workforce data in step between Workday and UKG, and customer orders in step between Salesforce and Oracle, and keeps them running when volumes grow.</p>
+    <div class="cta-row">
+      <a class="btn" href="#contact">Describe your integration</a>
+      <a class="btn alt" href="#services">See what we build</a>
+    </div>
+  </div>
+
+  <div class="flowbox" id="flow">
+    <div class="flowhead">
+      <h2>How a record travels</h2>
+      <div class="tabs" role="tablist" aria-label="Sample integrations" id="tabs"></div>
+    </div>
+    <div class="flow">
+      <div class="stage"><div class="node"><b id="n1"></b><span id="s1"></span></div><pre id="p1" tabindex="0"></pre><p class="caption" id="c1"></p></div>
+      <div class="link" aria-hidden="true"><i></i></div>
+      <div class="stage mid"><div class="node"><b>Boomi</b><span>Integration process</span></div><pre id="p2" tabindex="0"></pre><p class="caption" id="c2"></p></div>
+      <div class="link second" aria-hidden="true"><i></i></div>
+      <div class="stage"><div class="node"><b id="n3"></b><span id="s3"></span></div><pre id="p3" tabindex="0"></pre><p class="caption" id="c3"></p></div>
+    </div>
+    <p class="note">Sample data only. Names, IDs and field names are illustrative and are mapped to each client's own configuration.</p>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Two integration pairs, one team that knows all four systems</h2>
+    <p class="intro">Most integration problems sit between two systems and two teams. We build and support both ends and the middle, so nobody has to translate.</p>
+    <div class="cols">
+      <div class="col">
+        <h3>Boomi</h3>
+        <p class="what">The integration layer.</p>
+        <ul>
+          <li>Processes that connect Workday, UKG, Salesforce and Oracle in batch, on a schedule or on events</li>
+          <li>REST and SOAP API endpoints published from Boomi</li>
+          <li>Error handling, retries and alerting built in from the first build</li>
+          <li>Atom deployment and promotion across dev, test and production</li>
+          <li>Monitoring through Process Reporting, with a runbook for your support team</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Salesforce</h3>
+        <p class="what">The customer and employee record.</p>
+        <ul>
+          <li>Apex, triggers and Flows that start and receive integration calls</li>
+          <li>Lightning Web Components for the screens your users work in</li>
+          <li>Custom objects and data models that match Oracle customers, items and orders</li>
+          <li>Platform Events, REST and SOAP integration points for order and invoice flows</li>
+          <li>Data cleanup and migration ahead of go-live</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>UKG Workforce Management</h3>
+        <p class="what">Time, schedules and pay rules.</p>
+        <ul>
+          <li>Person imports from Workday, including org and labor level hierarchies</li>
+          <li>Timecard and punch exports back to Workday, payroll and general ledger</li>
+          <li>Schedule and shift data shared with operations systems</li>
+          <li>Accruals, pay codes, absences and leave</li>
+          <li>Support for UKG Pro WFM integrations and their scheduled data jobs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Built to be run by your team after we leave</h2>
+    <p class="intro">Every engagement follows the same four steps, so you know what you will have at each point.</p>
+    <ol class="steps">
+      <li><h3>Map the data</h3><p>We list every field, its owner, and what happens when it is missing or wrong. You approve the mapping before we build.</p></li>
+      <li><h3>Build the flow</h3><p>Processes, code and configuration are built in your non-production environments, with logging and retries included.</p></li>
+      <li><h3>Test at real volume</h3><p>We run realistic data sets, including bad records, and show you what the failure alerts look like.</p></li>
+      <li><h3>Hand over</h3><p>You receive documentation, a runbook and a walkthrough. We stay available for support if you want it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Tell us what needs to move</h2>
+    <p class="intro">Fill in the brief and copy it into an email. A clear first message gets you a useful reply faster.</p>
+    <div class="contact">
+      <form id="brief" autocomplete="off">
+        <fieldset>
+          <legend>Which platforms are involved?</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="sys" value="Workday" checked> Workday</label>
+            <label><input type="checkbox" name="sys" value="UKG Workforce Management" checked> UKG</label>
+            <label><input type="checkbox" name="sys" value="Salesforce"> Salesforce</label>
+            <label><input type="checkbox" name="sys" value="Oracle"> Oracle</label>
+            <label><input type="checkbox" name="sys" value="Boomi"> Boomi</label>
+            <label><input type="checkbox" name="sys" value="Other"> Other</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <label class="l" for="company">Company</label>
+          <input type="text" id="company" placeholder="Your company name">
+        </fieldset>
+        <fieldset>
+          <label class="l" for="what">What needs to move, and where?</label>
+          <textarea id="what" placeholder="Example: New hires in Workday should appear in UKG within an hour."></textarea>
+        </fieldset>
+      </form>
+      <div class="out">
+        <h3>Your brief</h3>
+        <pre id="out" aria-live="polite"></pre>
+        <div class="row">
+          <button class="btn" type="button" id="copy">Copy brief</button>
+          <span class="status" id="status"></span>
+        </div>
+        <p class="note">Send it to <span class="email" id="email">your-email@example.com</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>&copy; 2026 Excel Software Solutions</span>
+    <span>Boomi, Salesforce, UKG, Workday and Oracle are trademarks of their respective owners.</span>
+  </footer>
+</div>
+
+<script>
+var SCENARIOS = [
+  { id: "wd-ukg", label: "Workday to UKG: new hire",
+    a: ["Workday", "Hire event completed"], c: ["UKG", "Person added to Workforce Management"],
+    pa: '{\n  "Employee_ID": "E-20418",\n  "Legal_Name": "Dana Reyes",\n  "Hire_Date": "2027-01-11",\n  "Supervisory_Org": "Plant 4 Operations",\n  "Job_Profile": "Machine Operator",\n  "Location": "Plant 4"\n}',
+    pb: 'Read hires from Workday\nValidate required fields\nMap supervisory org > UKG org node\nMap job profile > labor category\nAlert on no match, retry on timeout',
+    pc: '{\n  "personNumber": "E-20418",\n  "hireDate": "2027-01-11",\n  "homeOrg": "Plant 4",\n  "laborCategory": "Operator",\n  "payRule": "Hourly - Standard"\n}',
+    ca: "Workday is the source of truth for people.", cb: "Boomi checks, translates and routes it.", cc: "UKG receives a complete person." },
+  { id: "ukg-wd", label: "UKG to Workday: hours",
+    a: ["UKG", "Approved timecards"], c: ["Workday", "Time and payroll inputs"],
+    pa: '{\n  "personNumber": "E-20418",\n  "date": "2027-01-14",\n  "payCode": "REG",\n  "hours": 8.0,\n  "laborLevel": "Plant 4/Line 2"\n}',
+    pb: 'Pull approved, unsent rows\nMap pay codes to Workday time types\nMap labor level to cost center\nSend one batch per pay period\nMark rows sent only on success',
+    pc: '{\n  "Employee_ID": "E-20418",\n  "Time_Type": "Regular",\n  "Date": "2027-01-14",\n  "Hours": 8.0,\n  "Cost_Center": "4120-02"\n}',
+    ca: "UKG holds the approved hours.", cb: "Boomi maps codes and builds the batch.", cc: "Workday receives hours it can use." },
+  { id: "sf-or", label: "Salesforce to Oracle: orders",
+    a: ["Salesforce", "Opportunity closed-won"], c: ["Oracle", "Sales order created"],
+    pa: '{\n  "OpportunityId": "006Ux00000A1bCd",\n  "AccountName": "Northwind Supply",\n  "Product": "PX-2200",\n  "Quantity": 40,\n  "Close_Date": "2027-02-02"\n}',
+    pb: 'Trigger on closed-won\nLook up customer in Oracle\nMap product code to item number\nCreate order header and lines\nWrite order number back to Salesforce',
+    pc: '{\n  "customerNumber": "C-55102",\n  "orderType": "Standard",\n  "lines": [\n    { "item": "PX-2200", "qty": 40 }\n  ]\n}',
+    ca: "Salesforce closes the deal.", cb: "Boomi finds the customer and builds the order.", cc: "Oracle receives an order ready to fulfil." },
+  { id: "or-sf", label: "Oracle to Salesforce: invoices",
+    a: ["Oracle", "Invoice posted"], c: ["Salesforce", "Account updated"],
+    pa: '{\n  "invoiceNumber": "INV-90377",\n  "customerNumber": "C-55102",\n  "amountDue": 18400.00,\n  "dueDate": "2027-03-04",\n  "status": "Open"\n}',
+    pb: 'Poll for new and changed invoices\nMatch customer to Salesforce account\nUpsert on invoice number\nSkip unchanged records\nLog every record handled',
+    pc: '{\n  "Invoice_Number__c": "INV-90377",\n  "Account": "Northwind Supply",\n  "Amount_Due__c": 18400.00,\n  "Due_Date__c": "2027-03-04",\n  "Status__c": "Open"\n}',
+    ca: "Oracle posts the invoice.", cb: "Boomi matches it to the account.", cc: "Sales sees what the customer owes." }
+];
+
+var $ = function (id) { return document.getElementById(id); };
+var tabsEl = $("tabs");
+function show(i) {
+  var s = SCENARIOS[i];
+  $("n1").textContent = s.a[0]; $("s1").textContent = s.a[1];
+  $("n3").textContent = s.c[0]; $("s3").textContent = s.c[1];
+  $("p1").textContent = s.pa; $("p2").textContent = s.pb; $("p3").textContent = s.pc;
+  $("c1").textContent = s.ca; $("c2").textContent = s.cb; $("c3").textContent = s.cc;
+  Array.prototype.forEach.call(tabsEl.children, function (b, k) {
+    b.setAttribute("aria-selected", k === i ? "true" : "false");
+    b.tabIndex = k === i ? 0 : -1;
+  });
+}
+SCENARIOS.forEach(function (s, i) {
+  var b = document.createElement("button");
+  b.type = "button"; b.setAttribute("role", "tab"); b.textContent = s.label;
+  b.addEventListener("click", function () { show(i); });
+  b.addEventListener("keydown", function (e) {
+    var n = SCENARIOS.length, j = i;
+    if (e.key === "ArrowRight") j = (i + 1) % n; else if (e.key === "ArrowLeft") j = (i + n - 1) % n; else return;
+    show(j); tabsEl.children[j].focus();
+  });
+  tabsEl.appendChild(b);
+});
+show(0);
+
+/* Brief builder */
+var EMAIL = "your-email@example.com"; // replace with your real contact address
+$("email").textContent = EMAIL;
+function brief() {
+  var sys = Array.prototype.map.call(document.querySelectorAll('input[name="sys"]:checked'), function (c) { return c.value; });
+  var co = $("company").value.trim(), what = $("what").value.trim();
+  return "Subject: Integration project" + (co ? " for " + co : "") + "\n\n" +
+    "Platforms: " + (sys.length ? sys.join(", ") : "not sure yet") + "\n" +
+    "Company: " + (co || "-") + "\n\n" +
+    "What needs to move, and where:\n" + (what || "-") + "\n";
+}
+function refresh() { $("out").textContent = brief(); $("status").textContent = ""; }
+$("brief").addEventListener("input", refresh);
+$("brief").addEventListener("submit", function (e) { e.preventDefault(); });
+$("copy").addEventListener("click", function () {
+  var text = brief();
+  var done = function (ok) { $("status").textContent = ok ? "Copied" : "Select the text and copy it"; };
+  try {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () {
+      var r = document.createRange(); r.selectNodeContents($("out")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done(false);
+    });
+  } catch (err) { done(false); }
+});
+refresh();
+</script>
+
+</body></html>
